@@ -13,10 +13,10 @@ This container is built and pushed to the public repo ECR automatically by AWS C
 
 ### **Base Image**: Ubuntu 24.04 ([public.ecr.aws/lts/ubuntu:24.04_stable](https://gallery.ecr.aws/lts/ubuntu))
 
-### **ECR Repos:** GDCTB Docker Lambda Base Images
+### **ECR Repos:** GDC Docker Lambda Base Images
 
-- Development: `public.ecr.aws/w5r9l1c8/dev-gdctb-swsoc-docker-lambda-base`
-- Production: `public.ecr.aws/w5r9l1c8/gdctb-swsoc-docker-lambda-base`
+- Development: `public.ecr.aws/w5r9l1c8/dev-gdc-swsoc-docker-lambda-base`
+- Production: `public.ecr.aws/w5r9l1c8/gdc-swsoc-docker-lambda-base`
 
 ## Deployment contract
 
@@ -27,7 +27,7 @@ environment's convenience `latest` tag.
 
 Sorting, processing, artifacts, and the `concating` Lambda build start from
 exact `main` and receive the normalized environment plus the immutable
-base-image URI in one CodeBuild override list. This keeps every GDCTB component
+base-image URI in one CodeBuild override list. This keeps every GDC component
 on the same base artifact. The base repository's SHA cannot identify a commit
 in a different Lambda repository, so each Lambda build independently verifies
 that its resolved SHA equals its own current `origin/main` before publishing.
